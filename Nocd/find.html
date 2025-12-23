@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #222;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 70px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  position: fixed;
+  width: 100vw;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 17px;
+  padding-left: 20px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+}
+.nav-links a:hover {
+  color: #0bb4a6;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding-left: 20px;
+}
+.login {
+  background: #f5f5f5;
+  padding: 8px 20px;
+  border-radius: 20px;
+  color: #333;
+  text-decoration: none;
+}
+.book-call {
+  background: #0bb4a6;
+  padding: 10px 24px;
+  border-radius: 22px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.next {
+  position: relative;
+  width: 100%;
+  height: 620px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 150px;
+}
+
+.next img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60vw;
+  height: 60vh;
+  object-fit: cover;
+  margin-top: 10vh;
+  margin-right: 18vh;
+  z-index: -1;
+  opacity: 1;
+}
+
+.next h1 {
+  font-size: 55px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  margin-left: 18vh;
+  color: #222;
+}
+
+.next p {
+  font-size: 20px;
+  line-height: 30px;
+  margin-left: 18vh;
+  color: #333;
+}
+
+.therapist-card {
+  width: 60%;
+  height: 250px;
+  margin: 40px auto;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.therapist-info h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.therapist-info p {
+  font-size: 17px;
+  color: #555;
+  margin: 8px 0;
+}
+
+.therapist-info p img {
+  width: 18px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.profile-photo img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  margin-bottom: 110px;
+}
+
+.view-btn {
+  padding: 8px 18px;
+  margin-left: 70vh;
+  position: relative;
+  left: 16vh;
+  bottom: 5vh;
+  border-radius: 8px;
+  border: 2px solid #5a5ce8;
+  background: #fff;
+  color: #5a5ce8;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.view-btn:hover {
+  background: #f3f3ff;
+}
+
+.ocd-section {
+  max-width: 800px;
+  margin: 40px auto;
+  font-family: Arial, sans-serif;
+}
+
+.ocd-section h3 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.city-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.city-grid li {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: #333;
+}
+
+.specialty-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.specialty-grid span {
+  font-size: 15px;
+  color: #333;
+}
+
+.footer {
+  background: #4C52E3;
+  color: white;
+  padding: 60px 40px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-logo {
+  width: 120px;
+  margin-bottom: 15px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 30%;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.footer-column h4 {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.footer-column a:hover {
+  opacity: 0.7;
+}
+
+.footer hr {
+  margin: 40px auto;
+  width: 70%;
+  border: 1px solid white;
+}
+
+.social-icons {
+  text-align: center;
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  font-size: 22px;
+  margin-top: 20px;
+}
+ .footer {
+    background-color: #4a52ea;
+    color: #fff;
+    padding: 80px 100px 40px;
+    margin-top: 60px;
+    font-size: 15px;
+  }
+
+  .footer-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 100px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .footer-col {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .footer-logo {
+    max-width: 280px;
+  }
+
+  .footer-logo img {
+    display: block;
+    margin-bottom: 20px;
+    width: 120px; /* approximate width of logo */
+  }
+
+  .footer-logo p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .footer-logo a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .footer-logo strong {
+    font-weight: 600;
+  }
+
+  /* Column titles */
+  .footer-col h4 {
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  /* Links */
+  .footer-col a {
+    display: block;
+    color: #fff;
+    margin-top: 8px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .footer-col a:hover {
+    opacity: 0.8;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    margin: 40px 0 30px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .footer-socials img {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+  }
+
+  .footer-socials img:hover {
+    opacity: 1;
+  }
+
+  .footer-bottom p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .footer {
+      padding: 60px 40px;
+    }
+
+    .footer-container {
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .footer-logo,
+    .footer-col {
+      max-width: 100%;
+    }
+
+    .footer-bottom {
+      align-items: center;
+    }
+  }
+
+    </style>
+</head>
+<body>
+    <nav>
+    <div class="logo">
+      <img src="https://www.treatmyocd.com/images/nocd-logo.svg" width="150" alt="NOCD logo" />
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Find a therapist</a>
+      <a href="#">Why NOCD?</a>
+      <a href="#">Learn about OCD</a>
+      <a href="#">Community</a>
+      <a href="#">Reviews</a>
+      <a href="#">For providers</a>
+      <img src="https://cdn-icons-png.flaticon.com/128/3031/3031293.png" width="26" alt="menu icon"/>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="login.html" class="login">Log in</a>
+      <a href="#" class="book-call">Book a free call</a>
+    </div>
+
+  </nav>
+
+<div class="next">
+  <img src="https://www.treatmyocd.com/_next/image?url=%2Fimages%2Ftherapist-directory-v2%2Fdesktop-hero.png&w=1920&q=75" alt="">
+  
+  <h1>
+    Find the right OCD <br>
+    therapist for you
+  </h1>
+
+  <p>
+    All our therapists are trained in exposure and response <br>
+    prevention therapy (ERP), the gold standard treatment <br>
+    for OCD.
+  </p>
+</div>
+
+<div class="therapist-card">
+  <div class="therapist-info">
+    <h2>Dustin Weeks</h2>
+    <p class="m">Licensed Therapist, MED</p>
+
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2215%22%20height%3D%2218%22%20viewBox%3D%220%200%2015%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M9.75%207.4375C9.75%208.10054%209.48661%208.73643%209.01777%209.20527C8.54893%209.67411%207.91304%209.9375%207.25%209.9375C6.58696%209.9375%205.95107%209.67411%205.48223%209.20527C5.01339%208.73643%204.75%208.10054%204.75%207.4375C4.75%206.77446%205.01339%206.13857%205.48223%205.66973C5.95107%205.20089%206.58696%204.9375%207.25%204.9375C7.91304%204.9375%208.54893%205.20089%209.01777%205.66973C9.48661%206.13857%209.75%206.77446%209.75%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13.5%207.4375C13.5%2013.3892%207.25%2016.8125%207.25%2016.8125C7.25%2016.8125%201%2013.3892%201%207.4375C1%205.7799%201.65848%204.19018%202.83058%203.01808C4.00268%201.84598%205.5924%201.1875%207.25%201.1875C8.9076%201.1875%2010.4973%201.84598%2011.6694%203.01808C12.8415%204.19018%2013.5%205.7799%2013.5%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Licensed in Colorado, Ohio, Wisconsin</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2216%22%20viewBox%3D%220%200%2015%2016%22%20fill%3D%22none%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M5.33334%208.51055L6.95834%2010.1356L9.66667%206.34389M7.5%201.26233C5.8647%202.81528%203.68686%203.66702%201.43189%203.63555C1.14505%204.50943%200.99926%205.42342%201%206.34316C1%2010.3818%203.76178%2013.7748%207.5%2014.7376C11.2382%2013.7756%2014%2010.3826%2014%206.34389C14%205.39777%2013.8483%204.48705%2013.5681%203.63483H13.4583C11.1501%203.63483%209.05278%202.7335%207.5%201.26233Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Takes Aetna, Ascension SmartHealth, BIND, and 10 more</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2214%22%20viewBox%3D%220%200%2016%2014%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M7.68485%202.46376C6.34737%200.900177%204.11709%200.479575%202.44136%201.91135C0.765631%203.34313%200.529716%205.73701%201.84567%207.43036C2.9398%208.83828%206.25102%2011.8077%207.33626%2012.7688C7.45767%2012.8763%207.51841%2012.93%207.58919%2012.9512C7.651%2012.9697%207.71863%2012.9697%207.78044%2012.9512C7.85121%2012.93%207.91195%2012.8763%208.03336%2012.7688C9.11858%2011.8077%2012.4298%208.83828%2013.524%207.43036C14.8399%205.73701%2014.6328%203.32807%2012.9283%201.91135C11.2237%200.494639%209.02226%200.900177%207.68485%202.46376Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">OCD, Anxiety, Phobias, Depression</p>
+
+    <a href="#" class="view-btn">View profile</a>
+  </div>
+
+  <div class="profile-photo">
+    <img src="https://res.cloudinary.com/nocdcloud/image/upload/c_crop,g_custom,r_max/w_80/h_80/dpr_2/Dustin_Weeks_-_010_xx1oo8" alt="">
+  </div>
+</div>
+
+
+
+<div class="therapist-card">
+  <div class="therapist-info">
+    <h2>Dylan Mckelroy</h2>
+    <p class="m">Associate Marriage and Family Therapist</p>
+
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2215%22%20height%3D%2218%22%20viewBox%3D%220%200%2015%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M9.75%207.4375C9.75%208.10054%209.48661%208.73643%209.01777%209.20527C8.54893%209.67411%207.91304%209.9375%207.25%209.9375C6.58696%209.9375%205.95107%209.67411%205.48223%209.20527C5.01339%208.73643%204.75%208.10054%204.75%207.4375C4.75%206.77446%205.01339%206.13857%205.48223%205.66973C5.95107%205.20089%206.58696%204.9375%207.25%204.9375C7.91304%204.9375%208.54893%205.20089%209.01777%205.66973C9.48661%206.13857%209.75%206.77446%209.75%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13.5%207.4375C13.5%2013.3892%207.25%2016.8125%207.25%2016.8125C7.25%2016.8125%201%2013.3892%201%207.4375C1%205.7799%201.65848%204.19018%202.83058%203.01808C4.00268%201.84598%205.5924%201.1875%207.25%201.1875C8.9076%201.1875%2010.4973%201.84598%2011.6694%203.01808C12.8415%204.19018%2013.5%205.7799%2013.5%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Licensed in California
+</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2216%22%20viewBox%3D%220%200%2015%2016%22%20fill%3D%22none%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M5.33334%208.51055L6.95834%2010.1356L9.66667%206.34389M7.5%201.26233C5.8647%202.81528%203.68686%203.66702%201.43189%203.63555C1.14505%204.50943%200.99926%205.42342%201%206.34316C1%2010.3818%203.76178%2013.7748%207.5%2014.7376C11.2382%2013.7756%2014%2010.3826%2014%206.34389C14%205.39777%2013.8483%204.48705%2013.5681%203.63483H13.4583C11.1501%203.63483%209.05278%202.7335%207.5%201.26233Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Takes Aetna, Ascension SmartHealth, Blue Shield of California, and 8 more
+</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2214%22%20viewBox%3D%220%200%2016%2014%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M7.68485%202.46376C6.34737%200.900177%204.11709%200.479575%202.44136%201.91135C0.765631%203.34313%200.529716%205.73701%201.84567%207.43036C2.9398%208.83828%206.25102%2011.8077%207.33626%2012.7688C7.45767%2012.8763%207.51841%2012.93%207.58919%2012.9512C7.651%2012.9697%207.71863%2012.9697%207.78044%2012.9512C7.85121%2012.93%207.91195%2012.8763%208.03336%2012.7688C9.11858%2011.8077%2012.4298%208.83828%2013.524%207.43036C14.8399%205.73701%2014.6328%203.32807%2012.9283%201.91135C11.2237%200.494639%209.02226%200.900177%207.68485%202.46376Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">OCD, Anxiety, Phobias, Depression</p>
+
+    <a href="#" class="view-btn">View profile</a>
+  </div>
+
+  <div class="profile-photo">
+    <img src="https://res.cloudinary.com/nocdcloud/image/upload/c_crop,g_custom,r_max/w_80/h_80/dpr_2/img_bz6qn0" alt="">
+  </div>
+</div>
+
+
+
+<div class="therapist-card">
+  <div class="therapist-info">
+    <h2>Audie Nicholson</h2>
+    <p class="m">Associate Clinical Social Worker</p>
+
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2215%22%20height%3D%2218%22%20viewBox%3D%220%200%2015%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M9.75%207.4375C9.75%208.10054%209.48661%208.73643%209.01777%209.20527C8.54893%209.67411%207.91304%209.9375%207.25%209.9375C6.58696%209.9375%205.95107%209.67411%205.48223%209.20527C5.01339%208.73643%204.75%208.10054%204.75%207.4375C4.75%206.77446%205.01339%206.13857%205.48223%205.66973C5.95107%205.20089%206.58696%204.9375%207.25%204.9375C7.91304%204.9375%208.54893%205.20089%209.01777%205.66973C9.48661%206.13857%209.75%206.77446%209.75%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13.5%207.4375C13.5%2013.3892%207.25%2016.8125%207.25%2016.8125C7.25%2016.8125%201%2013.3892%201%207.4375C1%205.7799%201.65848%204.19018%202.83058%203.01808C4.00268%201.84598%205.5924%201.1875%207.25%201.1875C8.9076%201.1875%2010.4973%201.84598%2011.6694%203.01808C12.8415%204.19018%2013.5%205.7799%2013.5%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Licensed in California</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2216%22%20viewBox%3D%220%200%2015%2016%22%20fill%3D%22none%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M5.33334%208.51055L6.95834%2010.1356L9.66667%206.34389M7.5%201.26233C5.8647%202.81528%203.68686%203.66702%201.43189%203.63555C1.14505%204.50943%200.99926%205.42342%201%206.34316C1%2010.3818%203.76178%2013.7748%207.5%2014.7376C11.2382%2013.7756%2014%2010.3826%2014%206.34389C14%205.39777%2013.8483%204.48705%2013.5681%203.63483H13.4583C11.1501%203.63483%209.05278%202.7335%207.5%201.26233Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Takes Aetna, Ascension SmartHealth, Blue Shield of California, and 8 more</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2214%22%20viewBox%3D%220%200%2016%2014%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M7.68485%202.46376C6.34737%200.900177%204.11709%200.479575%202.44136%201.91135C0.765631%203.34313%200.529716%205.73701%201.84567%207.43036C2.9398%208.83828%206.25102%2011.8077%207.33626%2012.7688C7.45767%2012.8763%207.51841%2012.93%207.58919%2012.9512C7.651%2012.9697%207.71863%2012.9697%207.78044%2012.9512C7.85121%2012.93%207.91195%2012.8763%208.03336%2012.7688C9.11858%2011.8077%2012.4298%208.83828%2013.524%207.43036C14.8399%205.73701%2014.6328%203.32807%2012.9283%201.91135C11.2237%200.494639%209.02226%200.900177%207.68485%202.46376Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">OCD, Anxiety, Depression, Phobias</p>
+
+    <a href="#" class="view-btn">View profile</a>
+  </div>
+
+  <div class="profile-photo">
+    <img src="https://res.cloudinary.com/nocdcloud/image/upload/c_crop,g_custom,r_max/w_80/h_80/dpr_2/JeeYoon_-_005_vmkua4" alt="">
+  </div>
+</div>
+
+
+
+<div class="therapist-card">
+  <div class="therapist-info">
+    <h2>Sam Kraft</h2>
+    <p class="m">Licensed Therapist, MS</p>
+
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2215%22%20height%3D%2218%22%20viewBox%3D%220%200%2015%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M9.75%207.4375C9.75%208.10054%209.48661%208.73643%209.01777%209.20527C8.54893%209.67411%207.91304%209.9375%207.25%209.9375C6.58696%209.9375%205.95107%209.67411%205.48223%209.20527C5.01339%208.73643%204.75%208.10054%204.75%207.4375C4.75%206.77446%205.01339%206.13857%205.48223%205.66973C5.95107%205.20089%206.58696%204.9375%207.25%204.9375C7.91304%204.9375%208.54893%205.20089%209.01777%205.66973C9.48661%206.13857%209.75%206.77446%209.75%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13.5%207.4375C13.5%2013.3892%207.25%2016.8125%207.25%2016.8125C7.25%2016.8125%201%2013.3892%201%207.4375C1%205.7799%201.65848%204.19018%202.83058%203.01808C4.00268%201.84598%205.5924%201.1875%207.25%201.1875C8.9076%201.1875%2010.4973%201.84598%2011.6694%203.01808C12.8415%204.19018%2013.5%205.7799%2013.5%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Licensed in Wisconsin</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2216%22%20viewBox%3D%220%200%2015%2016%22%20fill%3D%22none%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M5.33334%208.51055L6.95834%2010.1356L9.66667%206.34389M7.5%201.26233C5.8647%202.81528%203.68686%203.66702%201.43189%203.63555C1.14505%204.50943%200.99926%205.42342%201%206.34316C1%2010.3818%203.76178%2013.7748%207.5%2014.7376C11.2382%2013.7756%2014%2010.3826%2014%206.34389C14%205.39777%2013.8483%204.48705%2013.5681%203.63483H13.4583C11.1501%203.63483%209.05278%202.7335%207.5%201.26233Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Takes Aetna, Ascension SmartHealth, Blue Cross and Blue Shield of Rhode Island, and 7 more</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2214%22%20viewBox%3D%220%200%2016%2014%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M7.68485%202.46376C6.34737%200.900177%204.11709%200.479575%202.44136%201.91135C0.765631%203.34313%200.529716%205.73701%201.84567%207.43036C2.9398%208.83828%206.25102%2011.8077%207.33626%2012.7688C7.45767%2012.8763%207.51841%2012.93%207.58919%2012.9512C7.651%2012.9697%207.71863%2012.9697%207.78044%2012.9512C7.85121%2012.93%207.91195%2012.8763%208.03336%2012.7688C9.11858%2011.8077%2012.4298%208.83828%2013.524%207.43036C14.8399%205.73701%2014.6328%203.32807%2012.9283%201.91135C11.2237%200.494639%209.02226%200.900177%207.68485%202.46376Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">OCD, Anxiety, Phobias, Depression</p>
+
+    <a href="#" class="view-btn">View profile</a>
+  </div>
+
+  <div class="profile-photo">
+    <img src="https://res.cloudinary.com/nocdcloud/image/upload/c_crop,g_custom,r_max/w_80/h_80/dpr_2/Christen_Compton_-_018_gtiwxj" alt="">
+  </div>
+</div>
+
+
+<div class="therapist-card">
+  <div class="therapist-info">
+    <h2>Shannon Thornton-Bey</h2>
+    <p class="m">Licensed Therapist, MA</p>
+
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2215%22%20height%3D%2218%22%20viewBox%3D%220%200%2015%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M9.75%207.4375C9.75%208.10054%209.48661%208.73643%209.01777%209.20527C8.54893%209.67411%207.91304%209.9375%207.25%209.9375C6.58696%209.9375%205.95107%209.67411%205.48223%209.20527C5.01339%208.73643%204.75%208.10054%204.75%207.4375C4.75%206.77446%205.01339%206.13857%205.48223%205.66973C5.95107%205.20089%206.58696%204.9375%207.25%204.9375C7.91304%204.9375%208.54893%205.20089%209.01777%205.66973C9.48661%206.13857%209.75%206.77446%209.75%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13.5%207.4375C13.5%2013.3892%207.25%2016.8125%207.25%2016.8125C7.25%2016.8125%201%2013.3892%201%207.4375C1%205.7799%201.65848%204.19018%202.83058%203.01808C4.00268%201.84598%205.5924%201.1875%207.25%201.1875C8.9076%201.1875%2010.4973%201.84598%2011.6694%203.01808C12.8415%204.19018%2013.5%205.7799%2013.5%207.4375Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Licensed in California</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2216%22%20viewBox%3D%220%200%2015%2016%22%20fill%3D%22none%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20d%3D%22M5.33334%208.51055L6.95834%2010.1356L9.66667%206.34389M7.5%201.26233C5.8647%202.81528%203.68686%203.66702%201.43189%203.63555C1.14505%204.50943%200.99926%205.42342%201%206.34316C1%2010.3818%203.76178%2013.7748%207.5%2014.7376C11.2382%2013.7756%2014%2010.3826%2014%206.34389C14%205.39777%2013.8483%204.48705%2013.5681%203.63483H13.4583C11.1501%203.63483%209.05278%202.7335%207.5%201.26233Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">Takes Aetna, Ascension SmartHealth, Blue Cross and Blue Shield of Rhode Island, and 14 more</p>
+    <p><img src="data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2214%22%20viewBox%3D%220%200%2016%2014%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22flex-shrink-0%20mt-1%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M7.68485%202.46376C6.34737%200.900177%204.11709%200.479575%202.44136%201.91135C0.765631%203.34313%200.529716%205.73701%201.84567%207.43036C2.9398%208.83828%206.25102%2011.8077%207.33626%2012.7688C7.45767%2012.8763%207.51841%2012.93%207.58919%2012.9512C7.651%2012.9697%207.71863%2012.9697%207.78044%2012.9512C7.85121%2012.93%207.91195%2012.8763%208.03336%2012.7688C9.11858%2011.8077%2012.4298%208.83828%2013.524%207.43036C14.8399%205.73701%2014.6328%203.32807%2012.9283%201.91135C11.2237%200.494639%209.02226%200.900177%207.68485%202.46376Z%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">
+OCD, Anxiety, Phobias, Depression</p>
+
+    <a href="#" class="view-btn">View profile</a>
+  </div>
+
+  <div class="profile-photo">
+    <img src="https://res.cloudinary.com/nocdcloud/image/upload/c_crop,g_custom,r_max/w_80/h_80/dpr_2/KyleJacobson_-_002_h8sro8" alt="">
+  </div>
+</div>
+
+<div class="ocd-section">
+  <h3>OCD Therapists in other cities</h3>
+
+  <div class="city-grid">
+    <ul>
+      <li>Albuquerque</li>
+      <li>Boston</li>
+      <li>Columbus</li>
+      <li>Fort Worth</li>
+      <li>Kansas City</li>
+      <li>Memphis</li>
+      <li>Nashville</li>
+      <li>Philadelphia</li>
+      <li>San Antonio</li>
+      <li>Tucson</li>
+    </ul>
+    <ul>
+      <li>Arlington</li>
+      <li>Charlotte</li>
+      <li>Dallas</li>
+      <li>Fresno</li>
+      <li>Las Vegas</li>
+      <li>Mesa</li>
+      <li>New York</li>
+      <li>Phoenix</li>
+      <li>San Diego</li>
+      <li>Tulsa</li>
+    </ul>
+    <ul>
+      <li>Atlanta</li>
+      <li>Chicago</li>
+      <li>Denver</li>
+      <li>Houston</li>
+      <li>Long Beach</li>
+      <li>Miami</li>
+      <li>Oakland</li>
+      <li>Portland</li>
+      <li>San Francisco</li>
+      <li>Virginia Beach</li>
+    </ul>
+    <ul>
+      <li>Austin</li>
+      <li>Cleveland</li>
+      <li>Detroit</li>
+      <li>Indianapolis</li>
+      <li>Los Angeles</li>
+      <li>Milwaukee</li>
+      <li>Oklahoma City</li>
+      <li>Raleigh</li>
+      <li>San Jose</li>
+      <li>Washington</li>
+    </ul>
+    <ul>
+      <li>Baltimore</li>
+      <li>Colorado Springs</li>
+      <li>El Paso</li>
+      <li>Jacksonville</li>
+      <li>Louisville</li>
+      <li>Minneapolis</li>
+      <li>Omaha</li>
+      <li>Sacramento</li>
+      <li>Seattle</li>
+      <li>Wichita</li>
+    </ul>
+  </div>
+
+  <h3>OCD Therapists who specialize in:</h3>
+
+  <div class="specialty-grid">
+    <span>Christianity</span>
+    <span>Trichotillomania (Hair Pulling)</span>
+    <span>PTSD</span>
+    <span>Body Image Concerns</span>
+    <span>Relationship OCD</span>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col footer-logo">
+      <img src="https://www.treatmyocd.com/images/homepage/v2/footer-nav-logo.svg" alt="NOCD logo" />
+      <p>
+        225 N Michigan<br />
+        Suite 1430<br />
+        Chicago, IL 60601<br />
+        <a href="mailto:care@nocdhelp.com"><strong>care@nocdhelp.com</strong></a><br />
+        <strong>Fax: 224-204-9089</strong>
+      </p>
+    </div>
+
+    <div class="footer-col footer-links">
+      <h4>About us</h4>
+      <a href="#">Our story</a>
+      <a href="#">Careers</a>
+      <a href="#">Intensive Treatment</a>
+    </div>
+
+    <div class="footer-col footer-links">
+      <h4>Partnerships</h4>
+      <a href="#">Payers</a>
+      <a href="#">Life science</a>
+    </div>
+
+    <div class="footer-col footer-links">
+      <h4>Support</h4>
+      <a href="#">Contact us</a>
+      <a href="#">Billing resources</a>
+      <a href="#">Billing FAQs</a>
+      <a href="#">Terms and conditions</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Emergency resources</a>
+      <a href="#">Therapy Enrollment Agreement</a>
+      <a href="#">Privacy Settings</a>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="footer-bottom">
+    <div class="footer-socials">
+      <a href="#" aria-label="YouTube"><img src="https://www.treatmyocd.com/_next/static/media/youtube.5b9cb9a9.svg" alt="YouTube" /></a>
+      <a href="#" aria-label="TikTok"><img src="https://www.treatmyocd.com/_next/static/media/tiktok.e98b4877.svg" alt="TikTok" /></a>
+      <a href="#" aria-label="Instagram"><img src="https://www.treatmyocd.com/_next/static/media/instagram.92db84b9.svg" alt="Instagram" /></a>
+      <a href="#" aria-label="Facebook"><img src="https://www.treatmyocd.com/_next/static/media/facebook.8bfc8817.svg" alt="Facebook" /></a>
+      <a href="#" aria-label="LinkedIn"><img src="https://www.treatmyocd.com/_next/static/media/linkedin.62e3bb2a.svg" alt="LinkedIn" /></a>
+      <a href="#" aria-label="X (Twitter)"><img src="https://www.treatmyocd.com/_next/static/media/x.c5bff95d.svg" alt="X" /></a>
+    </div>
+  </div>
+</footer>
+</footer>
+
+
+</body>
+</html>
